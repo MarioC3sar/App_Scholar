@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String @id @default(uuid())
+  login    String @unique
+  password String
+}
+
+model Student {
+  id         String @id @default(uuid())
+  name       String
+  matricula  String @unique
+  curso      String
+  email      String @unique
+  telefone   String?
+  cep        String?
+  logradouro String?
+  numero     Int?
+  Bairro     String?
+  cidade     String?
+  estado     String?
+}
+
+model Teacher {
+  id             String @id @default(uuid())
+  name           String
+  titulacao      String?
+  area_atuacao   String?
+  tempo_docencia String?
+  email          String @unique
+}
+
+model Subject {
+  id                    String @id @default(uuid())
+  nome_disciplina       String
+  carga_horaria         String?
+  professor_responsavel String?
+  curso                 String?
+  semestre              String?
+}
+
+model Grade {
+  id         String @id @default(uuid())
+  studentId  String
+  subjectId  String
+  disciplina String // Can be fetched from Subject, but kept mapped per Boletim view model needs
+  nota1      Float?
+  nota2      Float?
+  media      Float?
+  situacao   String?
+}
+

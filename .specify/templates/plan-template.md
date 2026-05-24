@@ -24,7 +24,7 @@
 
 **Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Testing**: Manual testing by the development team.
 
 **Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
 
@@ -40,7 +40,9 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+*   **I. Clean Code**: The code must be clean, readable, and maintainable.
+*   **II. No Automated Tests**: The project will not have automated tests.
+*   **III. Intuitive and Practical**: The mobile app must be intuitive and practical.
 
 ## Project Structure
 
@@ -69,13 +71,7 @@ specs/[###-feature]/
 src/
 ├── models/
 ├── services/
-├── cli/
 └── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
 
 # [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
